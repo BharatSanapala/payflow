@@ -103,7 +103,14 @@ $("pay-form").addEventListener("submit", async (e) => {
   try {
     await api("/payments/payments", {
       method: "POST",
-      headers: { "idempotency-key": crypto.randomUUID() },
+      headers: {
+        "idempotency-key": crypto.randomUUID
+         ? crypto.randomUUID()
+         : Array.from(
+         crypto.getRandomValues(new Uint8Array(16)),
+         b => b.toString(16).padStart(2, "0")
+         ).join("")
+      },
       body: JSON.stringify({ ...data, amount: Number(data.amount) }),
     });
     toast("Payment sent");
